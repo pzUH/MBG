@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.B.G — Menentukan Bakat Gasmu</title>
+
+    <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols Rounded -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            DEFAULT: '#0B0B0D',
+                            surface: '#141418',
+                            elevated: '#1C1C22',
+                            border: '#27272F'
+                        },
+                        pinkAccent: {
+                            DEFAULT: '#F43F85',
+                            hover: '#E11D6D',
+                            soft: 'rgba(244, 63, 133, 0.14)'
+                        },
+                        ink: {
+                            primary: '#F4F4F6',
+                            secondary: '#9CA3AF',
+                            muted: '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #0B0B0D;
+            color: #F4F4F6;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+            user-select: none;
+        }
+
+        /* Editorial Surface & Borders */
+        .card-surface {
+            background-color: #141418;
+            border: 1px solid #27272F;
+            border-radius: 12px;
+        }
+
+        .card-interactive {
+            background-color: #141418;
+            border: 1px solid #27272F;
+            border-radius: 12px;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .card-interactive:hover {
+            border-color: #F43F85;
+            background-color: #18181D;
+        }
+
+        /* Primary & Secondary Actions */
+        .btn-primary {
+            background-color: #F43F85;
+            color: #0B0B0D;
+            font-weight: 700;
+            border-radius: 10px;
+            transition: background-color 0.18s ease, transform 0.12s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #FB5696;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: #1C1C22;
+            color: #F4F4F6;
+            border: 1px solid #2D2D37;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: #4B4B5A;
+            background-color: #23232B;
+        }
+
+        /* Likert Radio Option Styling */
+        .likert-option {
+            background-color: #101014;
+            border: 1px solid #27272F;
+            border-radius: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .likert-option:hover {
+            border-color: #464655;
+            background-color: #18181E;
+        }
+
+        .likert-option.selected {
+            background-color: rgba(244, 63, 133, 0.16);
+            border-color: #F43F85;
+            color: #FFFFFF;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272F;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F43F85;
+        }
+
+        /* Print Media Optimization */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                color: #111111 !important;
+            }
+            header, nav, .no-print {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .card-surface {
+                background-color: #FFFFFF !important;
+                border: 1px solid #D1D5DB !important;
+                color: #111111 !important;
+            }
+            .text-ink-primary {
+                color: #111111 !important;
+            }
+            .text-ink-secondary {
+                color: #4B5563 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pinkAccent selection:text-obsidian">
+
+    <!-- SINGLE-TIER EDITORIAL TOP NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-obsidian-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group">
+                <div class="w-9 h-9 rounded-[10px] bg-pinkAccent text-obsidian flex items-center justify-center font-extrabold text-sm tracking-tighter">
+                    MBG
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-base tracking-tight text-ink-primary">M.B.G</span>
+                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-obsidian-elevated text-pinkAccent border border-obsidian-border">RIASEC</span>
+                    </div>
+                    <p class="text-[11px] text-ink-secondary leading-none hidden sm:block">Menentukan Bakat Gasmu</p>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi Utama">
+                <button type="button" onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link px-3.5 py-2 rounded-[9px] text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors">
+                    Beranda
+                </button>
+                <button type="button" onclick="navigateTo('tes-minat')" data-nav="tes-minat" class="nav-link px-3.5 py-2 rounded-[9px] text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors">
+                    Tes Minat
+                </button>
+                <button type="button" onclick="navigateTo('teori')" data-nav="teori" class="nav-link px-3.5 py-2 rounded-[9px] text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors">
+                    Teori
+                </button>
+                <button type="button" onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link px-3.5 py-2 rounded-[9px] text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors">
+                    Tentang
+                </button>
+                <button type="button" onclick="navigateTo('profil')" data-nav="profil" class="nav-link px-3.5 py-2 rounded-[9px] text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors">
+                    Profil
+                </button>
+            </nav>
+
+            <!-- Hybrid Sync Status Pill -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="navigateTo('profil')" id="sync-status-pill" class="flex items-center gap-2 px-3 py-1.5 rounded-[9px] bg-obsidian-surface border border-obsidian-border hover:border-zinc-600 transition-colors" title="Status Sinkronisasi Cloud & Offline">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="sync-label" class="font-mono text-[11px] text-ink-secondary">Online</span>
+                    <span id="sync-queue-badge" class="hidden font-mono text-[10px] px-1.5 py-0.2 rounded bg-pinkAccent text-obsidian font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-7 pb-24 md:pb-14">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: BERANDA                                           -->
+        <!-- ========================================================= -->
+        <section id="view-beranda" class="view-section space-y-10">
+            <!-- Hero Editorial Grid (Asymmetric 6:6) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                <!-- Kolom Kiri: Narasi & Metrik -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-surface border border-obsidian-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-pinkAccent"></span>
+                        <span class="font-mono text-[11px] text-ink-secondary uppercase tracking-wider">Asesmen Karier Siswa SMA • Usia 17</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-ink-primary tracking-tight leading-[1.15]">
+                            M.B.G — Menentukan Bakat Gasmu.
+                        </h1>
+                        <p class="text-ink-secondary text-sm sm:text-[15px] leading-relaxed">
+                            Instrumen pemetaan minat bakat berbasis teori kepribadian karier <strong>John Holland</strong> yang dirancang khusus bagi siswa SMA usia 17 tahun. Ukur kecenderungan 6 dimensi RIASEC melalui 30 pernyataan terkalibrasi dan temukan rekomendasi jurusan SMK yang presisi.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button type="button" onclick="navigateTo('tes-minat')" class="btn-primary px-6 py-3 text-sm flex items-center gap-2">
+                            <span>Mulai Tes Minat</span>
+                            <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('teori')" class="btn-secondary px-5 py-3 text-sm">
+                            Pelajari Teori RIASEC
+                        </button>
+                    </div>
+
+                    <!-- Metrik Ringkas -->
+                    <div class="pt-5 border-t border-obsidian-border grid grid-cols-3 gap-4">
+                        <div>
+                            <span class="font-mono text-xl font-bold text-ink-primary block">6</span>
+                            <span class="text-xs text-ink-secondary">Dimensi RIASEC</span>
+                        </div>
+                        <div>
+                            <span class="font-mono text-xl font-bold text-ink-primary block">30</span>
+                            <span class="text-xs text-ink-secondary">Pernyataan Likert</span>
+                        </div>
+                        <div>
+                            <span class="font-mono text-xl font-bold text-pinkAccent block">Auto-Sync</span>
+                            <span class="text-xs text-ink-secondary">Cloud & Offline Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Video Pengantar YouTube 16:9 -->
+                <div class="lg:col-span-6 card-surface p-3.5 space-y-3">
+                    <div class="relative w-full aspect-video rounded-[10px] overflow-hidden bg-black border border-obsidian-border">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/qb2ngsLuFd8" 
+                            title="Video Pengantar M.B.G - Menentukan Bakat Gasmu"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex items-center justify-between px-1">
+                        <div>
+                            <p class="text-xs font-semibold text-ink-primary">Video Pengantar Asesmen M.B.G</p>
+                            <p class="text-[11px] text-ink-secondary">Penjelasan singkat sebelum mengerjakan 30 butir kuis</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=qb2ngsLuFd8" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-pinkAccent hover:underline flex items-center gap-1">
+                            YouTube <span class="material-symbols-rounded text-[14px]">north_east</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direktori Akses Cepat -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-obsidian-border pb-3">
+                    <h2 class="font-bold text-base text-ink-primary">Akses Cepat Modul</h2>
+                    <span class="font-mono text-xs text-ink-secondary">4 BAGIAN</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="navigateTo('tes-minat')" class="card-interactive p-4 text-left flex flex-col justify-between gap-4 group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[11px] font-semibold text-pinkAccent">01 / ASESMEN</span>
+                            <span class="material-symbols-rounded text-[18px] text-ink-secondary group-hover:text-pinkAccent transition-colors">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-ink-primary">Tes Minat</h3>
+                            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">30 soal skala Likert 4 poin & peta heksagon.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('teori')" class="card-interactive p-4 text-left flex flex-col justify-between gap-4 group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[11px] font-semibold text-ink-secondary">02 / LANDASAN</span>
+                            <span class="material-symbols-rounded text-[18px] text-ink-secondary group-hover:text-pinkAccent transition-colors">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-ink-primary">Teori Holland</h3>
+                            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Konsep tipologi karier RIASEC & pemetaan SMK.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('tentang')" class="card-interactive p-4 text-left flex flex-col justify-between gap-4 group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[11px] font-semibold text-ink-secondary">03 / INFORMASI</span>
+                            <span class="material-symbols-rounded text-[18px] text-ink-secondary group-hover:text-pinkAccent transition-colors">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-ink-primary">Tentang M.B.G</h3>
+                            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Tujuan platform, metodologi & sistem skoring.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('profil')" class="card-interactive p-4 text-left flex flex-col justify-between gap-4 group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[11px] font-semibold text-ink-secondary">04 / DATA</span>
+                            <span class="material-symbols-rounded text-[18px] text-ink-secondary group-hover:text-pinkAccent transition-colors">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-ink-primary">Profil & Riwayat</h3>
+                            <p class="text-xs text-ink-secondary mt-1 leading-relaxed">Identitas peserta, riwayat tes & sinkronisasi.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: TES MINAT (30 SOAL RIASEC + HASIL HEKSAGON)        -->
+        <!-- ========================================================= -->
+        <section id="view-tes-minat" class="view-section hidden space-y-6">
+
+            <!-- SUB-VIEW A: PENGANTAR & IDENTITAS PESERTA -->
+            <div id="minat-intro-panel" class="card-surface p-6 sm:p-8 space-y-7">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-obsidian-border pb-6">
+                    <div class="space-y-1.5">
+                        <span class="font-mono text-xs text-pinkAccent uppercase tracking-wider">INSTRUMEN PSIKOMETRI RIASEC</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-primary">Tes Minat Bakat John Holland</h2>
+                        <p class="text-xs sm:text-sm text-ink-secondary">30 Pernyataan • Skala Likert 4 Poin (Tanpa Pilihan Netral)</p>
+                    </div>
+                    <button type="button" id="btn-open-last-result" onclick="openLatestSavedResult()" class="hidden btn-secondary px-4 py-2 text-xs flex items-center gap-2 self-start">
+                        <span class="material-symbols-rounded text-[16px] text-pinkAccent">analytics</span>
+                        <span>Lihat Hasil Terakhir</span>
+                    </button>
+                </div>
+
+                <!-- Form Identitas Singkat Siswa -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="input-nama" class="block text-xs font-semibold text-ink-secondary">Nama Lengkap Siswa</label>
+                        <input type="text" id="input-nama" placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2.5 rounded-[10px] bg-obsidian border border-obsidian-border text-sm text-ink-primary focus:outline-none focus:border-pinkAccent">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="input-sekolah" class="block text-xs font-semibold text-ink-secondary">Asal Sekolah / Kelas</label>
+                        <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 / XI IPA 2" class="w-full px-3.5 py-2.5 rounded-[10px] bg-obsidian border border-obsidian-border text-sm text-ink-primary focus:outline-none focus:border-pinkAccent">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="input-usia" class="block text-xs font-semibold text-ink-secondary">Usia (Tahun)</label>
+                        <input type="number" id="input-usia" value="17" min="14" max="22" class="w-full px-3.5 py-2.5 rounded-[10px] bg-obsidian border border-obsidian-border font-mono text-sm text-ink-primary focus:outline-none focus:border-pinkAccent">
+                    </div>
+                </div>
+
+                <!-- Panduan Skala Likert 4 Poin -->
+                <div class="bg-obsidian p-4 rounded-[10px] border border-obsidian-border space-y-3">
+                    <p class="text-xs font-semibold text-ink-primary">Panduan Pengisian Skala Likert:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div class="p-2.5 rounded-[8px] bg-obsidian-surface border border-obsidian-border">
+                            <span class="font-mono font-bold text-pinkAccent">SS</span>
+                            <span class="text-ink-secondary ml-1.5">Sangat Setuju</span>
+                        </div>
+                        <div class="p-2.5 rounded-[8px] bg-obsidian-surface border border-obsidian-border">
+                            <span class="font-mono font-bold text-pinkAccent">S</span>
+                            <span class="text-ink-secondary ml-1.5">Setuju</span>
+                        </div>
+                        <div class="p-2.5 rounded-[8px] bg-obsidian-surface border border-obsidian-border">
+                            <span class="font-mono font-bold text-pinkAccent">TS</span>
+                            <span class="text-ink-secondary ml-1.5">Tidak Setuju</span>
+                        </div>
+                        <div class="p-2.5 rounded-[8px] bg-obsidian-surface border border-obsidian-border">
+                            <span class="font-mono font-bold text-pinkAccent">STS</span>
+                            <span class="text-ink-secondary ml-1.5">Sangat Tidak Setuju</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aksi Mulai -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-obsidian-border">
+                    <button type="button" onclick="fillDemoMode()" class="font-mono text-xs text-ink-secondary hover:text-pinkAccent transition-colors">
+                        [Isi Cepat Mode Uji Coba]
+                    </button>
+                    <button type="button" onclick="startAssessment()" class="btn-primary px-7 py-3 text-sm flex items-center gap-2">
+                        <span id="btn-start-label">Mulai Asesmen (30 Soal)</span>
+                        <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: LEMBAR KERJA KUIS 30 SOAL -->
+            <div id="minat-quiz-panel" class="hidden space-y-5">
+                <!-- Sticky Progress & Dimension Filter Bar -->
+                <div class="card-surface p-4 sticky top-16 z-30 bg-obsidian-surface/95 backdrop-blur-md space-y-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span id="quiz-current-dim-title" class="font-bold text-ink-primary">Dimensi 1/6 — Realistic (R)</span>
+                        <span id="quiz-progress-counter" class="font-mono font-semibold text-pinkAccent">0 / 30 (0%)</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
+                        <div id="quiz-progress-fill" class="h-full bg-pinkAccent transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <!-- Navigasi 6 Dimensi (R, I, A, S, E, C) -->
+                    <div id="quiz-dim-tabs" class="grid grid-cols-6 gap-1.5">
+                        <!-- Diisi dinamis oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Kontainer 5 Pernyataan pada Dimensi Terpilih -->
+                <div id="quiz-questions-list" class="space-y-3">
+                    <!-- Diisi dinamis oleh JS -->
+                </div>
+
+                <!-- Navigasi Sebelumnya / Selanjutnya / Selesai -->
+                <div class="card-surface p-4 flex items-center justify-between gap-3">
+                    <button type="button" id="btn-prev-dim" onclick="changeDimension(-1)" class="btn-secondary px-4 py-2.5 text-xs sm:text-sm flex items-center gap-1.5">
+                        <span class="material-symbols-rounded text-[18px]">arrow_back</span>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <span id="quiz-dim-hint" class="font-mono text-[11px] text-ink-secondary hidden sm:inline">
+                        Jawab seluruh pernyataan untuk hasil akurat
+                    </span>
+
+                    <button type="button" id="btn-next-dim" onclick="changeDimension(1)" class="btn-primary px-5 py-2.5 text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>Dimensi Berikutnya</span>
+                        <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+                    </button>
+
+                    <button type="button" id="btn-submit-quiz" onclick="submitAssessment()" class="hidden btn-primary px-6 py-2.5 text-xs sm:text-sm flex items-center gap-1.5">
+                        <span class="material-symbols-rounded text-[18px]">check_circle</span>
+                        <span>Lihat Hasil & Auto-Save</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW C: KARTU HASIL SKORING & GRAFIK HEKSAGON -->
+            <div id="minat-result-panel" class="hidden space-y-6">
+                <!-- Action Toolbar (No-Print) -->
+                <div class="no-print flex flex-wrap items-center justify-between gap-3 card-surface p-4">
+                    <button type="button" onclick="resetAndRetakeTest()" class="btn-secondary px-4 py-2 text-xs flex items-center gap-1.5">
+                        <span class="material-symbols-rounded text-[16px]">refresh</span>
+                        <span>Ulangi Tes</span>
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="downloadResultPNG()" class="btn-secondary px-3.5 py-2 text-xs flex items-center gap-1.5">
+                            <span class="material-symbols-rounded text-[16px] text-pinkAccent">image</span>
+                            <span>Simpan PNG</span>
+                        </button>
+                        <button type="button" onclick="window.print()" class="btn-secondary px-3.5 py-2 text-xs flex items-center gap-1.5">
+                            <span class="material-symbols-rounded text-[16px] text-pinkAccent">picture_as_pdf</span>
+                            <span>Cetak PDF</span>
+                        </button>
+                        <button type="button" onclick="shareAssessmentResult()" class="btn-primary px-4 py-2 text-xs flex items-center gap-1.5">
+                            <span class="material-symbols-rounded text-[16px]">share</span>
+                            <span>Bagikan Hasil</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Laporan Utama -->
+                <div id="printable-result-card" class="card-surface p-6 sm:p-8 space-y-8">
+                    <!-- Header Kartu Hasil -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-obsidian-border pb-6">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-xs font-bold text-pinkAccent">LAPORAN PROFIL MINAT M.B.G</span>
+                                <span id="res-sync-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-obsidian-elevated text-ink-secondary border border-obsidian-border">Tersimpan</span>
+                            </div>
+                            <h3 id="res-student-name" class="text-2xl font-extrabold text-ink-primary">Nama Siswa</h3>
+                            <p id="res-student-meta" class="text-xs text-ink-secondary font-mono">Sekolah • Usia 17 Tahun • Tanggal</p>
+                        </div>
+
+                        <!-- Kode Holland Utama -->
+                        <div class="bg-obsidian px-5 py-3.5 rounded-[12px] border border-pinkAccent/50 text-left sm:text-right">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink-secondary block">KODE MINAT HOLLAND</span>
+                            <span id="res-holland-code" class="font-mono text-3xl font-extrabold text-pinkAccent tracking-widest">RIA</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Visual: Grafik Heksagon & Top 3 Dimensi -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Grafik Heksagon (HTML5 Canvas Retina-Ready) -->
+                        <div class="lg:col-span-6 bg-obsidian p-5 rounded-[12px] border border-obsidian-border flex flex-col items-center">
+                            <div class="w-full flex items-center justify-between mb-3">
+                                <span class="font-bold text-xs uppercase tracking-wider text-ink-primary">Grafik Heksagon RIASEC</span>
+                                <span class="font-mono text-[10px] text-ink-secondary">RENTANG 5–20</span>
+                            </div>
+                            <div class="w-full max-w-[330px] aspect-square flex items-center justify-center">
+                                <canvas id="hexagonRadarCanvas" class="w-full h-full"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 3 Dimensi Tertinggi & Distribusi 6 Skor -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <div>
+                                <h4 class="font-bold text-base text-ink-primary">3 Dimensi Minat Tertinggi</h4>
+                                <p class="text-xs text-ink-secondary mt-0.5">Peringkat dominan pembentuk Kode Holland</p>
+                            </div>
+
+                            <div id="result-top3-list" class="space-y-3">
+                                <!-- Diisi dinamis oleh JS -->
+                            </div>
+
+                            <!-- Matriks Skor 6 Dimensi (5-20) -->
+                            <div class="pt-3 border-t border-obsidian-border">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-ink-secondary block mb-2.5">RINCIAN SKOR 6 DIMENSI (MIN 5 — MAX 20)</span>
+                                <div id="result-all6-grid" class="grid grid-cols-6 gap-1.5">
+                                    <!-- Diisi dinamis oleh JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pemetaan Rekomendasi Jurusan SMK -->
+                    <div class="pt-6 border-t border-obsidian-border space-y-4">
+                        <div>
+                            <span class="font-mono text-xs text-pinkAccent uppercase tracking-wider">PEMETAAN KARIER & VOKASI</span>
+                            <h4 class="font-bold text-lg text-ink-primary mt-0.5">Rekomendasi Jurusan SMK yang Relevan</h4>
+                        </div>
+
+                        <div id="result-smk-recommendations" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Diisi dinamis oleh JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: TEORI JOHN HOLLAND (RIASEC)                       -->
+        <!-- ========================================================= -->
+        <section id="view-teori" class="view-section hidden space-y-6">
+            <div class="card-surface p-6 sm:p-8 space-y-3">
+                <span class="font-mono text-xs text-pinkAccent uppercase tracking-wider">LANDASAN TEORETIS</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-primary">Teori Pilihan Karier John Holland (RIASEC)</h2>
+                <p class="text-sm text-ink-secondary leading-relaxed max-w-3xl">
+                    John L. Holland mengemukakan bahwa pemilihan karier merupakan ekspresi dari kepribadian individu. Kesesuaian antara tipe kepribadian siswa dengan lingkungan belajar atau kejuruan akan meningkatkan motivasi, prestasi akademik, serta kepuasan karier di masa depan.
+                </p>
+            </div>
+
+            <div id="teori-dimensions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: TENTANG APLIKASI                                  -->
+        <!-- ========================================================= -->
+        <section id="view-tentang" class="view-section hidden space-y-6">
+            <div class="card-surface p-6 sm:p-8 space-y-6">
+                <div class="space-y-2 border-b border-obsidian-border pb-5">
+                    <span class="font-mono text-xs text-pinkAccent uppercase tracking-wider">SPESIFIKASI & METODOLOGI</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-primary">Tentang M.B.G (Menentukan Bakat Gasmu)</h2>
+                    <p class="text-sm text-ink-secondary max-w-3xl leading-relaxed">
+                        M.B.G adalah aplikasi asesmen psikometri berbasis web yang dirancang untuk membantu siswa SMA usia 17 tahun mengenali kecenderungan minat bakat vokasional maupun akademik secara objektif.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-[12px] bg-obsidian border border-obsidian-border space-y-2">
+                        <span class="font-mono text-xs font-bold text-pinkAccent">01 / SKALA LIKERT 4 POIN</span>
+                        <h3 class="font-bold text-sm text-ink-primary">Tanpa Pilihan Netral</h3>
+                        <p class="text-xs text-ink-secondary leading-relaxed">
+                            Menggunakan 4 tingkat kesetujuan (SS, S, TS, STS) untuk mendorong siswa menentukan kecenderungan sikap secara tegas dan meminimalkan bias keraguan.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-[12px] bg-obsidian border border-obsidian-border space-y-2">
+                        <span class="font-mono text-xs font-bold text-pinkAccent">02 / REVERSE SCORING</span>
+                        <h3 class="font-bold text-sm text-ink-primary">30 Butir Terkalibrasi</h3>
+                        <p class="text-xs text-ink-secondary leading-relaxed">
+                            Setiap dimensi terdiri atas 3 pernyataan <em>Favorable</em> (skor 4–1) dan 2 pernyataan <em>Unfavorable</em> (skor 1–4), menghasilkan rentang skor baku 5–20 per dimensi.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-[12px] bg-obsidian border border-obsidian-border space-y-2">
+                        <span class="font-mono text-xs font-bold text-pinkAccent">03 / OFFLINE-FIRST SYNC</span>
+                        <h3 class="font-bold text-sm text-ink-primary">Penyimpanan Hibrida & Auto-Save</h3>
+                        <p class="text-xs text-ink-secondary leading-relaxed">
+                            Dapat digunakan penuh tanpa internet menggunakan <code class="font-mono text-pinkAccent">localStorage</code> dan otomatis mengunggah data ke Google Sheets begitu tes selesai atau koneksi tersedia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 5: PROFIL PESERTA, SINKRONISASI & RIWAYAT TES         -->
+        <!-- ========================================================= -->
+        <section id="view-profil" class="view-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Kolom Kiri: Identitas & Pengaturan Endpoint Google Sheets -->
+                <div class="lg:col-span-5 card-surface p-6 space-y-5">
+                    <div class="border-b border-obsidian-border pb-4">
+                        <span class="font-mono text-xs text-pinkAccent uppercase">IDENTITAS & KONEKSI CLOUD</span>
+                        <h2 class="text-xl font-extrabold text-ink-primary mt-1">Profil Peserta & Sync</h2>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-ink-secondary mb-1">Nama Lengkap</label>
+                            <input type="text" id="prof-nama" class="w-full px-3.5 py-2 rounded-[10px] bg-obsidian border border-obsidian-border text-sm text-ink-primary focus:outline-none focus:border-pinkAccent">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-ink-secondary mb-1">Asal Sekolah / Kelas</label>
+                            <input type="text" id="prof-sekolah" class="w-full px-3.5 py-2 rounded-[10px] bg-obsidian border border-obsidian-border text-sm text-ink-primary focus:outline-none focus:border-pinkAccent">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-ink-secondary mb-1">Usia</label>
+                            <input type="number" id="prof-usia" value="17" class="w-full px-3.5 py-2 rounded-[10px] bg-obsidian border border-obsidian-border font-mono text-sm text-ink-primary focus:outline-none focus:border-pinkAccent">
+                        </div>
+                        <button type="button" onclick="saveProfileChanges()" class="btn-primary w-full py-2.5 text-xs">
+                            Simpan Profil Peserta
+                        </button>
+                    </div>
+
+                    <!-- Pengaturan Google Apps Script Endpoint -->
+                    <div class="pt-4 border-t border-obsidian-border space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[11px] font-bold text-ink-primary">GOOGLE APPS SCRIPT WEB APP</span>
+                            <span id="prof-net-badge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ONLINE</span>
+                        </div>
+                        <input type="url" id="prof-endpoint-url" class="w-full px-3 py-2 rounded-[9px] bg-obsidian border border-obsidian-border font-mono text-[11px] text-ink-secondary focus:outline-none focus:border-pinkAccent">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="testAppsScriptConnection()" class="btn-secondary py-2 text-xs flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-rounded text-[15px]">wifi_tethering</span>
+                                <span>Uji Koneksi</span>
+                            </button>
+                            <button type="button" onclick="syncQueueToGoogleSheets(true)" class="btn-secondary py-2 text-xs flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-rounded text-[15px] text-pinkAccent">cloud_sync</span>
+                                <span>Sync Antrean (<span id="prof-pending-count">0</span>)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Riwayat Hasil Asesmen Lokal -->
+                <div class="lg:col-span-7 card-surface p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-4">
+                        <div>
+                            <span class="font-mono text-xs text-pinkAccent uppercase">LOCALSTORAGE ARCHIVE</span>
+                            <h3 class="text-xl font-extrabold text-ink-primary mt-1">Riwayat Hasil Asesmen</h3>
+                        </div>
+                        <button type="button" onclick="clearAllHistory()" class="font-mono text-xs text-ink-secondary hover:text-rose-400 transition-colors">
+                            Hapus Riwayat
+                        </button>
+                    </div>
+
+                    <div id="profile-history-list" class="space-y-3">
+                        <!-- Diisi dinamis oleh JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION (5 TAB) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-surface/95 backdrop-blur-md border-t border-obsidian-border grid grid-cols-5 h-16" aria-label="Navigasi Mobile">
+        <button type="button" onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link-mobile flex flex-col items-center justify-center gap-1 text-ink-secondary">
+            <span class="material-symbols-rounded text-[20px]">home</span>
+            <span class="text-[10px] font-semibold">Beranda</span>
+        </button>
+        <button type="button" onclick="navigateTo('tes-minat')" data-nav="tes-minat" class="nav-link-mobile flex flex-col items-center justify-center gap-1 text-ink-secondary">
+            <span class="material-symbols-rounded text-[20px]">fact_check</span>
+            <span class="text-[10px] font-semibold">Tes Minat</span>
+        </button>
+        <button type="button" onclick="navigateTo('teori')" data-nav="teori" class="nav-link-mobile flex flex-col items-center justify-center gap-1 text-ink-secondary">
+            <span class="material-symbols-rounded text-[20px]">menu_book</span>
+            <span class="text-[10px] font-semibold">Teori</span>
+        </button>
+        <button type="button" onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link-mobile flex flex-col items-center justify-center gap-1 text-ink-secondary">
+            <span class="material-symbols-rounded text-[20px]">info</span>
+            <span class="text-[10px] font-semibold">Tentang</span>
+        </button>
+        <button type="button" onclick="navigateTo('profil')" data-nav="profil" class="nav-link-mobile flex flex-col items-center justify-center gap-1 text-ink-secondary">
+            <span class="material-symbols-rounded text-[20px]">person</span>
+            <span class="text-[10px] font-semibold">Profil</span>
+        </button>
+    </nav>
+
+    <!-- TOAST NOTIFICATION (PENGGANTI ALERT) -->
+    <div id="toast-box" class="fixed bottom-20 md:bottom-6 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+        <div class="bg-obsidian-elevated border border-pinkAccent/60 text-ink-primary px-4 py-3 rounded-[10px] shadow-xl flex items-center gap-2.5 max-w-sm">
+            <span id="toast-icon" class="material-symbols-rounded text-[18px] text-pinkAccent">info</span>
+            <span id="toast-message" class="text-xs font-medium leading-snug">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // Default Google Apps Script Web App URL
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycby4R9CYNFr87CC5_fCu_jVNc-m4MYIlqYe_lEcpkIDTTtXbUnJYZcJkJ9AWWC8dGGiA/exec';
+
+        // LocalStorage Keys
+        const STORAGE = {
+            PROFILE: 'mbg_student_profile_v1',
+            DRAFT: 'mbg_riasec_draft_30_v1',
+            HISTORY: 'mbg_riasec_history_v1',
+            SYNC_QUEUE: 'mbg_riasec_sync_queue_v1',
+            GAS_URL: 'mbg_gas_endpoint_v1'
+        };
+
+        // Bank Soal 6 Dimensi RIASEC (30 Pernyataan: 3 Favorable + 2 Unfavorable per dimensi)
+        const RIASEC_BANK = [
+            {
+                code: 'R',
+                name: 'Realistic (R)',
+                shortName: 'Realistic',
+                tagline: 'Praktis, Mekanis & Lapangan',
+                description: 'Senang bekerja dengan tangan, alat, mesin, atau kegiatan fisik dan teknis.',
+                smkMajors: [
+                    'Teknik Kendaraan Ringan',
+                    'Teknik Pemesinan',
+                    'Teknik Elektronika',
+                    'Teknik Bangunan',
+                    'Agribisnis Tanaman',
+                    'Teknik Pengelasan'
+                ],
+                questions: [
+                    { id: 'R1', text: 'Saya senang membongkar dan memasang kembali barang, seperti sepeda atau mainan mekanik.', type: 'F' },
+                    { id: 'R2', text: 'Saya suka mengerjakan tugas yang melibatkan alat, mesin, atau perkakas.', type: 'F' },
+                    { id: 'R3', text: 'Saya lebih suka kegiatan di luar ruangan daripada duduk di dalam kelas seharian.', type: 'F' },
+                    { id: 'R4', text: 'Saya merasa bosan jika harus menggunakan alat atau mesin dalam waktu lama.', type: 'U' },
+                    { id: 'R5', text: 'Saya tidak tertarik mempelajari cara kerja suatu alat atau mesin.', type: 'U' }
+                ]
+            },
+            {
+                code: 'I',
+                name: 'Investigative (I)',
+                shortName: 'Investigative',
+                tagline: 'Analitis, Ilmiah & Logis',
+                description: 'Senang menganalisis, meneliti, berpikir logis, dan memecahkan masalah.',
+                smkMajors: [
+                    'Teknik Kimia Industri',
+                    'Analis Kimia/Kesehatan',
+                    'Teknik Komputer dan Jaringan',
+                    'Farmasi Klinis'
+                ],
+                questions: [
+                    { id: 'I1', text: 'Saya senang mencari tahu penyebab suatu masalah sebelum menyelesaikannya.', type: 'F' },
+                    { id: 'I2', text: 'Saya suka pelajaran yang melibatkan percobaan atau penelitian, seperti IPA.', type: 'F' },
+                    { id: 'I3', text: 'Saya senang memecahkan soal atau teka-teki yang rumit.', type: 'F' },
+                    { id: 'I4', text: 'Saya malas jika harus menganalisis data atau angka dalam waktu lama.', type: 'U' },
+                    { id: 'I5', text: 'Saya tidak suka memikirkan sesuatu secara mendalam.', type: 'U' }
+                ]
+            },
+            {
+                code: 'A',
+                name: 'Artistic (A)',
+                shortName: 'Artistic',
+                tagline: 'Kreatif, Imajinatif & Ekspresif',
+                description: 'Senang berkreasi, berimajinasi, dan mengekspresikan diri lewat seni atau desain.',
+                smkMajors: [
+                    'Desain Komunikasi Visual',
+                    'Multimedia',
+                    'Tata Busana',
+                    'Seni Pertunjukan/Musik'
+                ],
+                questions: [
+                    { id: 'A1', text: 'Saya senang menggambar, mendesain, atau membuat karya seni.', type: 'F' },
+                    { id: 'A2', text: 'Saya tertarik dengan dunia desain grafis, fotografi, atau editing video.', type: 'F' },
+                    { id: 'A3', text: 'Saya suka kegiatan yang membebaskan saya untuk berkreasi tanpa aturan baku.', type: 'F' },
+                    { id: 'A4', text: 'Saya tidak suka kegiatan yang mengharuskan saya berkreasi atau membuat karya.', type: 'U' },
+                    { id: 'A5', text: 'Saya lebih nyaman mengikuti aturan yang sudah pasti daripada berimajinasi bebas.', type: 'U' }
+                ]
+            },
+            {
+                code: 'S',
+                name: 'Social (S)',
+                shortName: 'Social',
+                tagline: 'Empatik, Edukatif & Pelayanan',
+                description: 'Senang membantu, mengajar, merawat, dan berinteraksi dengan orang lain.',
+                smkMajors: [
+                    'Keperawatan',
+                    'Layanan Kesehatan',
+                    'Tata Boga (bidang pelayanan)',
+                    'Perhotelan'
+                ],
+                questions: [
+                    { id: 'S1', text: 'Saya senang membantu teman yang sedang kesulitan belajar.', type: 'F' },
+                    { id: 'S2', text: 'Saya tertarik dengan pekerjaan yang melibatkan merawat atau melayani orang lain.', type: 'F' },
+                    { id: 'S3', text: 'Saya senang mendengarkan dan memberi saran kepada teman yang curhat.', type: 'F' },
+                    { id: 'S4', text: 'Saya lebih suka bekerja sendiri daripada berinteraksi dengan banyak orang.', type: 'U' },
+                    { id: 'S5', text: 'Saya merasa canggung jika harus membantu atau mengajari orang lain.', type: 'U' }
+                ]
+            },
+            {
+                code: 'E',
+                name: 'Enterprising (E)',
+                shortName: 'Enterprising',
+                tagline: 'Kepemimpinan, Persuasif & Bisnis',
+                description: 'Senang memimpin, meyakinkan orang, berjualan, dan mengambil keputusan.',
+                smkMajors: [
+                    'Bisnis Daring dan Pemasaran',
+                    'Perbankan',
+                    'Manajemen Perhotelan',
+                    'Tata Niaga'
+                ],
+                questions: [
+                    { id: 'E1', text: 'Saya senang mengambil peran sebagai ketua atau pemimpin dalam kelompok.', type: 'F' },
+                    { id: 'E2', text: 'Saya suka meyakinkan orang lain agar setuju dengan ide saya.', type: 'F' },
+                    { id: 'E3', text: 'Saya tertarik mencoba berjualan atau berbisnis kecil-kecilan.', type: 'F' },
+                    { id: 'E4', text: 'Saya tidak suka tampil di depan umum untuk memimpin suatu kegiatan.', type: 'U' },
+                    { id: 'E5', text: 'Saya lebih suka mengikuti arahan daripada mengambil keputusan sendiri.', type: 'U' }
+                ]
+            },
+            {
+                code: 'C',
+                name: 'Conventional (C)',
+                shortName: 'Conventional',
+                tagline: 'Terstruktur, Administratif & Teliti',
+                description: 'Senang bekerja dengan data, administrasi, dan mengikuti prosedur yang teratur.',
+                smkMajors: [
+                    'Akuntansi dan Keuangan Lembaga',
+                    'Otomatisasi dan Tata Kelola Perkantoran',
+                    'Perbankan Syariah'
+                ],
+                questions: [
+                    { id: 'C1', text: 'Saya senang mencatat dan menyusun data dengan rapi.', type: 'F' },
+                    { id: 'C2', text: 'Saya suka mengikuti aturan dan prosedur yang sudah ditetapkan.', type: 'F' },
+                    { id: 'C3', text: 'Saya tertarik dengan pekerjaan yang berhubungan dengan angka, seperti menghitung uang atau membuat laporan.', type: 'F' },
+                    { id: 'C4', text: 'Saya merasa bosan jika harus mengerjakan tugas administrasi yang berulang.', type: 'U' },
+                    { id: 'C5', text: 'Saya tidak tertarik menyusun data atau dokumen secara rapi.', type: 'U' }
+                ]
+            }
+        ];
+
+        const ITEMS_PER_DIMENSION = 5;
+        const TOTAL_QUESTIONS = RIASEC_BANK.length * ITEMS_PER_DIMENSION; // 30 soal
+        const MIN_DIM_SCORE = ITEMS_PER_DIMENSION * 1; // 5
+        const MAX_DIM_SCORE = ITEMS_PER_DIMENSION * 4; // 20
+
+        // Application State
+        let activeDimensionIndex = 0;
+        let draftAnswers = {};
+        let currentViewedResult = null;
+        let toastTimeout = null;
+
+        // =========================================================
+        // INITIALIZATION
+        // =========================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initProfileAndEndpoint();
+            loadDraftFromStorage();
+            renderTheoryCards();
+            refreshSyncUIAndHistory();
+            navigateTo('beranda');
+
+            window.addEventListener('online', () => {
+                updateNetworkIndicator();
+                syncQueueToGoogleSheets(false);
+            });
+            window.addEventListener('offline', updateNetworkIndicator);
+            window.addEventListener('resize', () => {
+                if (currentViewedResult && !document.getElementById('minat-result-panel').classList.contains('hidden')) {
+                    drawHexagonChart(currentViewedResult.scores);
+                }
+            });
+        });
+
+        // =========================================================
+        // NAVIGATION CONTROLLER
+        // =========================================================
+        function navigateTo(viewId) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update Desktop Nav
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isMatch = btn.dataset.nav === viewId;
+                btn.classList.toggle('bg-obsidian-elevated', isMatch);
+                btn.classList.toggle('text-pinkAccent', isMatch);
+                btn.classList.toggle('text-ink-secondary', !isMatch);
+            });
+
+            // Update Mobile Nav
+            document.querySelectorAll('.nav-link-mobile').forEach(btn => {
+                const isMatch = btn.dataset.nav === viewId;
+                btn.classList.toggle('text-pinkAccent', isMatch);
+                btn.classList.toggle('text-ink-secondary', !isMatch);
+            });
+
+            if (viewId === 'profil') {
+                refreshSyncUIAndHistory();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================
+        // PROFILE & DRAFT STORAGE
+        // =========================================================
+        function getGasEndpoint() {
+            return localStorage.getItem(STORAGE.GAS_URL) || DEFAULT_GAS_URL;
+        }
+
+        function initProfileAndEndpoint() {
+            const savedProfile = JSON.parse(localStorage.getItem(STORAGE.PROFILE) || '{}');
+            const nama = savedProfile.nama || '';
+            const sekolah = savedProfile.sekolah || '';
+            const usia = savedProfile.usia || 17;
+
+            document.getElementById('input-nama').value = nama;
+            document.getElementById('input-sekolah').value = sekolah;
+            document.getElementById('input-usia').value = usia;
+
+            document.getElementById('prof-nama').value = nama;
+            document.getElementById('prof-sekolah').value = sekolah;
+            document.getElementById('prof-usia').value = usia;
+            document.getElementById('prof-endpoint-url').value = getGasEndpoint();
+
+            updateNetworkIndicator();
+        }
+
+        function saveProfileChanges() {
+            const profile = {
+                nama: document.getElementById('prof-nama').value.trim(),
+                sekolah: document.getElementById('prof-sekolah').value.trim(),
+                usia: Number(document.getElementById('prof-usia').value) || 17
+            };
+            localStorage.setItem(STORAGE.PROFILE, JSON.stringify(profile));
+
+            const customUrl = document.getElementById('prof-endpoint-url').value.trim();
+            if (customUrl) {
+                localStorage.setItem(STORAGE.GAS_URL, customUrl);
+            }
+
+            document.getElementById('input-nama').value = profile.nama;
+            document.getElementById('input-sekolah').value = profile.sekolah;
+            document.getElementById('input-usia').value = profile.usia;
+
+            showToast('Profil & konfigurasi endpoint tersimpan.', 'check_circle');
+        }
+
+        function loadDraftFromStorage() {
+            try {
+                draftAnswers = JSON.parse(localStorage.getItem(STORAGE.DRAFT)) || {};
+            } catch (e) {
+                draftAnswers = {};
+            }
+            const answeredCount = Object.keys(draftAnswers).length;
+            if (answeredCount > 0 && answeredCount < TOTAL_QUESTIONS) {
+                document.getElementById('btn-start-label').textContent = `Lanjutkan Asesmen (${answeredCount}/${TOTAL_QUESTIONS})`;
+            }
+        }
+
+        function persistDraft() {
+            localStorage.setItem(STORAGE.DRAFT, JSON.stringify(draftAnswers));
+        }
+
+        // =========================================================
+        // QUIZ WORKFLOW (30 PERNYATAAN)
+        // =========================================================
+        function startAssessment() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const sekolah = document.getElementById('input-sekolah').value.trim();
+            const usia = Number(document.getElementById('input-usia').value) || 17;
+
+            if (!nama) {
+                showToast('Masukkan nama lengkap siswa terlebih dahulu.', 'warning');
+                document.getElementById('input-nama').focus();
+                return;
+            }
+
+            // Simpan identitas ke profil
+            localStorage.setItem(STORAGE.PROFILE, JSON.stringify({ nama, sekolah, usia }));
+            document.getElementById('prof-nama').value = nama;
+            document.getElementById('prof-sekolah').value = sekolah;
+            document.getElementById('prof-usia').value = usia;
+
+            document.getElementById('minat-intro-panel').classList.add('hidden');
+            document.getElementById('minat-result-panel').classList.add('hidden');
+            document.getElementById('minat-quiz-panel').classList.remove('hidden');
+
+            renderQuizDimension();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetAndRetakeTest() {
+            draftAnswers = {};
+            persistDraft();
+            activeDimensionIndex = 0;
+            document.getElementById('btn-start-label').textContent = `Mulai Asesmen (${TOTAL_QUESTIONS} Soal)`;
+
+            document.getElementById('minat-quiz-panel').classList.add('hidden');
+            document.getElementById('minat-result-panel').classList.add('hidden');
+            document.getElementById('minat-intro-panel').classList.remove('hidden');
+        }
+
+        function renderQuizDimension() {
+            const dimObj = RIASEC_BANK[activeDimensionIndex];
+            const totalAnswered = Object.keys(draftAnswers).length;
+            const pct = Math.round((totalAnswered / TOTAL_QUESTIONS) * 100);
+
+            document.getElementById('quiz-current-dim-title').textContent = `Dimensi ${activeDimensionIndex + 1}/6 — ${dimObj.name}`;
+            document.getElementById('quiz-progress-counter').textContent = `${totalAnswered} / ${TOTAL_QUESTIONS} (${pct}%)`;
+            document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
+
+            // Render Tab Filter R, I, A, S, E, C
+            const tabsEl = document.getElementById('quiz-dim-tabs');
+            tabsEl.innerHTML = RIASEC_BANK.map((d, idx) => {
+                const countInDim = d.questions.filter(q => draftAnswers[q.id]).length;
+                const isActive = idx === activeDimensionIndex;
+                const isDone = countInDim === ITEMS_PER_DIMENSION;
+
+                let tabClass = 'bg-obsidian text-ink-secondary border-obsidian-border hover:border-zinc-600';
+                if (isActive) {
+                    tabClass = 'bg-pinkAccent text-obsidian border-pinkAccent font-bold';
+                } else if (isDone) {
+                    tabClass = 'bg-obsidian-elevated text-pinkAccent border-pinkAccent/40 font-semibold';
+                }
+
+                return `
+                    <button type="button" onclick="jumpDimension(${idx})" class="py-1.5 px-1 rounded-[8px] border font-mono text-[11px] flex items-center justify-center gap-1 transition-colors ${tabClass}">
+                        <span>${d.code}</span>
+                        <span class="text-[9px] opacity-80">${countInDim}/${ITEMS_PER_DIMENSION}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Render 5 Soal pada Dimensi Aktif
+            const choices = [
+                { code: 'SS', label: 'Sangat Setuju' },
+                { code: 'S', label: 'Setuju' },
+                { code: 'TS', label: 'Tidak Setuju' },
+                { code: 'STS', label: 'Sangat Tidak Setuju' }
+            ];
+
+            const listEl = document.getElementById('quiz-questions-list');
+            listEl.innerHTML = dimObj.questions.map((q, qIdx) => {
+                const nomor = String(activeDimensionIndex * ITEMS_PER_DIMENSION + qIdx + 1).padStart(2, '0');
+                const chosen = draftAnswers[q.id];
+
+                return `
+                    <div class="card-surface p-4 sm:p-5 space-y-3.5">
+                        <div class="flex items-start gap-3">
+                            <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-obsidian text-pinkAccent border border-obsidian-border shrink-0">${nomor}</span>
+                            <p class="text-sm sm:text-[15px] font-medium text-ink-primary leading-relaxed">${q.text}</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-0 sm:pl-10">
+                            ${choices.map(c => `
+                                <button type="button" onclick="selectAnswer('${q.id}', '${c.code}')" class="likert-option ${chosen === c.code ? 'selected' : ''} px-3 py-2.5 text-left flex items-center justify-between gap-2">
+                                    <span class="text-xs font-medium">${c.label}</span>
+                                    <span class="font-mono text-[11px] font-bold ${chosen === c.code ? 'text-pinkAccent' : 'text-ink-muted'}">${c.code}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Kontrol Tombol Navigasi Bawah
+            const prevBtn = document.getElementById('btn-prev-dim');
+            const nextBtn = document.getElementById('btn-next-dim');
+            const submitBtn = document.getElementById('btn-submit-quiz');
+
+            prevBtn.disabled = activeDimensionIndex === 0;
+            prevBtn.classList.toggle('opacity-40', activeDimensionIndex === 0);
+
+            if (activeDimensionIndex === RIASEC_BANK.length - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function selectAnswer(questionId, choiceCode) {
+            draftAnswers[questionId] = choiceCode;
+            persistDraft();
+            renderQuizDimension();
+        }
+
+        function jumpDimension(idx) {
+            activeDimensionIndex = idx;
+            renderQuizDimension();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeDimension(delta) {
+            const nextIdx = activeDimensionIndex + delta;
+            if (nextIdx >= 0 && nextIdx < RIASEC_BANK.length) {
+                activeDimensionIndex = nextIdx;
+                renderQuizDimension();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function fillDemoMode() {
+            if (!document.getElementById('input-nama').value.trim()) {
+                document.getElementById('input-nama').value = 'Siswa Uji Coba M.B.G';
+                document.getElementById('input-sekolah').value = 'SMA Negeri 1 / XI';
+            }
+            const sampleChoices = ['SS', 'S', 'TS', 'STS'];
+            RIASEC_BANK.forEach((dim, dIdx) => {
+                dim.questions.forEach((q, qIdx) => {
+                    if (dIdx === 1 || dIdx === 2) {
+                        draftAnswers[q.id] = q.type === 'F' ? 'SS' : 'STS';
+                    } else {
+                        draftAnswers[q.id] = sampleChoices[(dIdx + qIdx) % 4];
+                    }
+                });
+            });
+            persistDraft();
+            activeDimensionIndex = 5;
+            startAssessment();
+            showToast(`${TOTAL_QUESTIONS} butir soal terisi otomatis (Mode Uji Coba).`, 'bolt');
+        }
+
+        // =========================================================
+        // SCORING ALGORITHM (FAVORABLE & UNFAVORABLE REVERSE SCORING)
+        // =========================================================
+        function computeItemScore(choice, type) {
+            const favMap = { SS: 4, S: 3, TS: 2, STS: 1 };
+            const unfavMap = { SS: 1, S: 2, TS: 3, STS: 4 };
+            return type === 'F' ? (favMap[choice] || 0) : (unfavMap[choice] || 0);
+        }
+
+        function submitAssessment() {
+            // Cek kelengkapan 30 soal
+            for (let dIdx = 0; dIdx < RIASEC_BANK.length; dIdx++) {
+                const dim = RIASEC_BANK[dIdx];
+                const unanswered = dim.questions.find(q => !draftAnswers[q.id]);
+                if (unanswered) {
+                    activeDimensionIndex = dIdx;
+                    renderQuizDimension();
+                    showToast(`Masih ada pernyataan yang belum dijawab pada dimensi ${dim.name}.`, 'warning');
+                    return;
+                }
+            }
+
+            // Hitung skor per dimensi (rentang 5-20)
+            const scores = {};
+            const detailedList = RIASEC_BANK.map(dim => {
+                let sum = 0;
+                dim.questions.forEach(q => {
+                    sum += computeItemScore(draftAnswers[q.id], q.type);
+                });
+                scores[dim.code] = sum;
+                return {
+                    code: dim.code,
+                    name: dim.name,
+                    shortName: dim.shortName,
+                    tagline: dim.tagline,
+                    score: sum,
+                    smkMajors: dim.smkMajors
+                };
+            });
+
+            // Urutkan skor tertinggi ke terendah
+            const ranked = [...detailedList].sort((a, b) => b.score - a.score);
+            const top3 = ranked.slice(0, 3);
+            const hollandCode = top3.map(d => d.code).join('');
+
+            const rekomendasiSmk = top3.map(d => `[${d.code}] ${d.smkMajors.join(', ')}`);
+
+            const nama = document.getElementById('input-nama').value.trim() || 'Pelajar SMA';
+            const sekolah = document.getElementById('input-sekolah').value.trim() || '-';
+            const usia = Number(document.getElementById('input-usia').value) || 17;
+
+            const recordPayload = {
+                id: 'MBG-' + Date.now(),
+                timestamp: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+                nama,
+                sekolah,
+                usia,
+                student: { name: nama, school: sekolah, age: usia },
+                hollandCode,
+                scores,
+                rawScores: detailedList,
+                sortedScores: ranked,
+                top3: top3.map(d => `${d.name} (${d.score})`),
+                rekomendasiSmk,
+                answers: { ...draftAnswers },
+                rawAnswers: { ...draftAnswers },
+                synced: false
+            };
+
+            // Simpan ke Riwayat Lokal & Antrean Sync
+            const history = getHistoryList();
+            history.unshift(recordPayload);
+            localStorage.setItem(STORAGE.HISTORY, JSON.stringify(history));
+
+            const queue = getSyncQueue();
+            queue.push(recordPayload);
+            localStorage.setItem(STORAGE.SYNC_QUEUE, JSON.stringify(queue));
+
+            // Bersihkan draf setelah selesai
+            localStorage.removeItem(STORAGE.DRAFT);
+            draftAnswers = {};
+            document.getElementById('btn-start-label').textContent = `Mulai Asesmen (${TOTAL_QUESTIONS} Soal)`;
+
+            // Tampilkan kartu hasil & auto-save langsung ke Google Sheets
+            renderResultCard(recordPayload);
+            refreshSyncUIAndHistory();
+            showToast('Hasil tersimpan. Mengirim otomatis ke Google Sheets...', 'cloud_upload');
+            syncQueueToGoogleSheets(false);
+        }
+
+        // =========================================================
+        // RESULT RENDERING & HEXAGON RADAR CANVAS
+        // =========================================================
+        function openLatestSavedResult() {
+            const history = getHistoryList();
+            if (history.length > 0) {
+                renderResultCard(history[0]);
+            }
+        }
+
+        function renderResultCard(record) {
+            currentViewedResult = record;
+
+            document.getElementById('minat-intro-panel').classList.add('hidden');
+            document.getElementById('minat-quiz-panel').classList.add('hidden');
+            document.getElementById('minat-result-panel').classList.remove('hidden');
+
+            document.getElementById('res-student-name').textContent = record.nama;
+            document.getElementById('res-student-meta').textContent = `${record.sekolah} • Usia ${record.usia} Tahun • ${record.timestamp}`;
+            document.getElementById('res-holland-code').textContent = record.hollandCode;
+
+            const syncTag = document.getElementById('res-sync-tag');
+            if (record.synced) {
+                syncTag.textContent = 'Tersinkronisasi Cloud';
+                syncTag.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            } else {
+                syncTag.textContent = 'Tersimpan Lokal';
+                syncTag.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-pinkAccent/15 text-pinkAccent border border-pinkAccent/30';
+            }
+
+            // Susun objek dimensi terurut
+            const rankedDims = RIASEC_BANK.map(dim => ({
+                ...dim,
+                score: Number(record.scores[dim.code] || MIN_DIM_SCORE)
+            })).sort((a, b) => b.score - a.score);
+
+            const top3 = rankedDims.slice(0, 3);
+
+            // Render 3 Dimensi Tertinggi
+            document.getElementById('result-top3-list').innerHTML = top3.map((d, idx) => {
+                const barWidth = Math.round(((d.score - MIN_DIM_SCORE) / (MAX_DIM_SCORE - MIN_DIM_SCORE)) * 100);
+                return `
+                    <div class="p-3.5 rounded-[10px] bg-obsidian border border-obsidian-border space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-mono text-xs font-bold ${idx === 0 ? 'text-pinkAccent' : 'text-ink-secondary'}">0${idx + 1}</span>
+                                <div>
+                                    <h5 class="font-bold text-sm text-ink-primary">${d.name}</h5>
+                                    <span class="text-[11px] text-ink-secondary">${d.tagline}</span>
+                                </div>
+                            </div>
+                            <div class="font-mono text-right">
+                                <span class="font-bold text-sm text-ink-primary">${d.score}</span>
+                                <span class="text-[11px] text-ink-secondary">/${MAX_DIM_SCORE}</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-1.5 bg-obsidian-elevated rounded-full overflow-hidden">
+                            <div class="h-full bg-pinkAccent rounded-full" style="width: ${Math.max(8, barWidth)}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Matriks 6 Dimensi
+            document.getElementById('result-all6-grid').innerHTML = RIASEC_BANK.map(dim => {
+                const val = record.scores[dim.code] || MIN_DIM_SCORE;
+                const isTop = top3.some(t => t.code === dim.code);
+                return `
+                    <div class="p-2 rounded-[8px] bg-obsidian border ${isTop ? 'border-pinkAccent/60' : 'border-obsidian-border'} text-center">
+                        <span class="font-mono text-[10px] block ${isTop ? 'text-pinkAccent font-bold' : 'text-ink-secondary'}">${dim.code}</span>
+                        <span class="font-mono text-xs font-bold text-ink-primary">${val}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Rekomendasi Jurusan SMK
+            document.getElementById('result-smk-recommendations').innerHTML = top3.map((d, idx) => `
+                <div class="p-4 rounded-[10px] bg-obsidian border border-obsidian-border space-y-3">
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-2.5">
+                        <span class="font-bold text-sm text-ink-primary">${d.name}</span>
+                        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-pinkAccent/15 text-pinkAccent font-bold">TOP #${idx + 1}</span>
+                    </div>
+                    <p class="text-xs text-ink-secondary leading-relaxed">${d.description}</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${d.smkMajors.map(jurusan => `
+                            <span class="text-[11px] px-2.5 py-1 rounded-[6px] bg-obsidian-surface border border-obsidian-border text-ink-primary font-medium">
+                                ${jurusan}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            requestAnimationFrame(() => drawHexagonChart(record.scores));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function drawHexagonChart(scores) {
+            const canvas = document.getElementById('hexagonRadarCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const size = Math.max(260, Math.min(rect.width || 320, 340));
+
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            canvas.style.width = `${size}px`;
+            canvas.style.height = `${size}px`;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, size, size);
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const maxRadius = size * 0.34;
+            const dims = ['R', 'I', 'A', 'S', 'E', 'C'];
+
+            // 1. Gambar Jaring Heksagon (Level 5, 10, 15, 20)
+            const levels = [5, 10, 15, 20];
+            levels.forEach((lvl, lIdx) => {
+                const r = (lvl / MAX_DIM_SCORE) * maxRadius;
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI / 3) * i - Math.PI / 2;
+                    const x = cx + r * Math.cos(angle);
+                    const y = cy + r * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = lIdx === 3 ? 'rgba(244, 244, 246, 0.22)' : 'rgba(244, 244, 246, 0.09)';
+                ctx.lineWidth = lIdx === 3 ? 1.2 : 1;
+                ctx.stroke();
+
+                // Angka skala kecil di sumbu atas
+                ctx.fillStyle = '#71717A';
+                ctx.font = '500 9px "JetBrains Mono", monospace';
+                ctx.textAlign = 'left';
+                ctx.fillText(String(lvl), cx + 4, cy - r + 10);
+            });
+
+            // 2. Gambar Garis Sumbu & Label Dimensi
+            for (let i = 0; i < 6; i++) {
+                const angle = (Math.PI / 3) * i - Math.PI / 2;
+                const xEnd = cx + maxRadius * Math.cos(angle);
+                const yEnd = cy + maxRadius * Math.sin(angle);
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(xEnd, yEnd);
+                ctx.strokeStyle = 'rgba(244, 244, 246, 0.1)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                const labelRadius = maxRadius + 22;
+                const lx = cx + labelRadius * Math.cos(angle);
+                const ly = cy + labelRadius * Math.sin(angle);
+
+                ctx.fillStyle = '#F4F4F6';
+                ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+                ctx.textBaseline = 'middle';
+
+                if (i === 0 || i === 3) ctx.textAlign = 'center';
+                else if (i === 1 || i === 2) ctx.textAlign = 'left';
+                else ctx.textAlign = 'right';
+
+                const scoreVal = scores[dims[i]] || MIN_DIM_SCORE;
+                ctx.fillText(`${dims[i]} (${scoreVal})`, lx, ly);
+            }
+
+            // 3. Gambar Poligon Skor Siswa
+            const points = dims.map((code, i) => {
+                const val = Math.max(0, Math.min(MAX_DIM_SCORE, Number(scores[code] || MIN_DIM_SCORE)));
+                const r = (val / MAX_DIM_SCORE) * maxRadius;
+                const angle = (Math.PI / 3) * i - Math.PI / 2;
+                return {
+                    x: cx + r * Math.cos(angle),
+                    y: cy + r * Math.sin(angle)
+                };
+            });
+
+            ctx.beginPath();
+            points.forEach((pt, idx) => {
+                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            });
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(244, 63, 133, 0.24)';
+            ctx.fill();
+            ctx.strokeStyle = '#F43F85';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            // 4. Titik Simpul Skor
+            points.forEach(pt => {
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#F43F85';
+                ctx.fill();
+                ctx.strokeStyle = '#0B0B0D';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            });
+        }
+
+        // =========================================================
+        // EXPORT PNG & SHARE RESULT
+        // =========================================================
+        function downloadResultPNG() {
+            if (!currentViewedResult) return;
+            const rec = currentViewedResult;
+
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = 960;
+            exportCanvas.height = 600;
+            const ctx = exportCanvas.getContext('2d');
+
+            // Background Hitam Doff
+            ctx.fillStyle = '#0B0B0D';
+            ctx.fillRect(0, 0, 960, 600);
+
+            // Outer Card Frame
+            ctx.fillStyle = '#141418';
+            ctx.strokeStyle = '#27272F';
+            ctx.lineWidth = 2;
+            roundRect(ctx, 24, 24, 912, 552, 16, true, true);
+
+            // Header Brand
+            ctx.fillStyle = '#F43F85';
+            ctx.font = '700 13px "JetBrains Mono", monospace';
+            ctx.fillText('M.B.G — MENENTUKAN BAKAT GASMU (TEORI JOHN HOLLAND)', 52, 64);
+
+            ctx.fillStyle = '#F4F4F6';
+            ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(rec.nama, 52, 102);
+
+            ctx.fillStyle = '#9CA3AF';
+            ctx.font = '500 14px "JetBrains Mono", monospace';
+            ctx.fillText(`${rec.sekolah} • Usia ${rec.usia} Tahun • ${rec.timestamp}`, 52, 128);
+
+            // Badge Kode Holland
+            ctx.fillStyle = '#0B0B0D';
+            ctx.strokeStyle = '#F43F85';
+            roundRect(ctx, 730, 48, 178, 86, 12, true, true);
+            ctx.fillStyle = '#9CA3AF';
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.fillText('KODE HOLLAND', 752, 74);
+            ctx.fillStyle = '#F43F85';
+            ctx.font = '800 34px "JetBrains Mono", monospace';
+            ctx.fillText(rec.hollandCode, 752, 114);
+
+            // Salin Grafik Heksagon dari Canvas Utama
+            const radarSrc = document.getElementById('hexagonRadarCanvas');
+            if (radarSrc) {
+                ctx.drawImage(radarSrc, 48, 175, 320, 320);
+            }
+
+            // Rincian Skor & Top 3 di Sisi Kanan
+            const ranked = RIASEC_BANK.map(d => ({
+                ...d,
+                score: Number(rec.scores[d.code] || MIN_DIM_SCORE)
+            })).sort((a, b) => b.score - a.score);
+
+            ctx.fillStyle = '#F4F4F6';
+            ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('3 DIMENSI DOMINAN & REKOMENDASI JURUSAN SMK', 400, 182);
+
+            let cursorY = 212;
+            ranked.slice(0, 3).forEach((d, idx) => {
+                ctx.fillStyle = '#0B0B0D';
+                ctx.strokeStyle = '#27272F';
+                roundRect(ctx, 400, cursorY - 18, 508, 92, 10, true, true);
+
+                ctx.fillStyle = '#F43F85';
+                ctx.font = '700 13px "JetBrains Mono", monospace';
+                ctx.fillText(`0${idx + 1}. ${d.name} — Skor: ${d.score}/${MAX_DIM_SCORE}`, 416, cursorY + 4);
+
+                ctx.fillStyle = '#D1D5DB';
+                ctx.font = '400 12px "Plus Jakarta Sans", sans-serif';
+                const majorsText = 'Jurusan SMK: ' + d.smkMajors.slice(0, 3).join(', ');
+                ctx.fillText(majorsText, 416, cursorY + 30);
+
+                if (d.smkMajors.length > 3) {
+                    ctx.fillText(d.smkMajors.slice(3).join(', '), 416, cursorY + 50);
+                }
+
+                cursorY += 108;
+            });
+
+            // Footer Skor 6 Dimensi
+            const summaryLine = ['R', 'I', 'A', 'S', 'E', 'C'].map(c => `${c}:${rec.scores[c]}`).join('   |   ');
+            ctx.fillStyle = '#9CA3AF';
+            ctx.font = '600 12px "JetBrains Mono", monospace';
+            ctx.fillText(`SKOR LENGKAP:   ${summaryLine}`, 52, 545);
+
+            const link = document.createElement('a');
+            link.download = `Hasil-MBG-${rec.nama.replace(/\s+/g, '-')}-${rec.hollandCode}.png`;
+            link.href = exportCanvas.toDataURL('image/png');
+            link.click();
+
+            showToast('Kartu hasil berhasil diunduh sebagai PNG.', 'download');
+        }
+
+        function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fill) ctx.fill();
+            if (stroke) ctx.stroke();
+        }
+
+        function shareAssessmentResult() {
+            if (!currentViewedResult) return;
+            const rec = currentViewedResult;
+            const shareText = `Hasil Tes Minat Bakat M.B.G (Menentukan Bakat Gasmu)\nNama: ${rec.nama}\nKode Holland: ${rec.hollandCode}\nTop 3 Dimensi: ${rec.top3.join(', ')}\nRekomendasi SMK: ${rec.rekomendasiSmk.join(' | ')}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: `Hasil Tes Minat M.B.G — ${rec.hollandCode}`,
+                    text: shareText
+                }).catch(() => {});
+            } else {
+                const tempArea = document.createElement('textarea');
+                tempArea.value = shareText;
+                document.body.appendChild(tempArea);
+                tempArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempArea);
+                showToast('Ringkasan hasil disalin ke clipboard.', 'content_copy');
+            }
+        }
+
+        // =========================================================
+        // THEORY VIEW RENDERER
+        // =========================================================
+        function renderTheoryCards() {
+            const container = document.getElementById('teori-dimensions-grid');
+            if (!container) return;
+
+            container.innerHTML = RIASEC_BANK.map(dim => `
+                <div class="card-surface p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-pinkAccent/15 text-pinkAccent border border-pinkAccent/30">
+                                DIMENSI ${dim.code}
+                            </span>
+                            <span class="font-mono text-[11px] text-ink-secondary">${dim.tagline}</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-ink-primary">${dim.name}</h3>
+                        <p class="text-xs text-ink-secondary leading-relaxed">${dim.description}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-obsidian-border space-y-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-ink-secondary block">Jurusan SMK Relevan:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${dim.smkMajors.map(m => `
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-obsidian border border-obsidian-border text-ink-primary">${m}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================
+        // HYBRID OFFLINE-FIRST & GOOGLE APPS SCRIPT SYNC
+        // =========================================================
+        function getHistoryList() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE.HISTORY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function getSyncQueue() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE.SYNC_QUEUE)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function updateNetworkIndicator() {
+            const isOnline = navigator.onLine;
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-label');
+            const profBadge = document.getElementById('prof-net-badge');
+
+            if (isOnline) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                label.textContent = 'Online';
+                if (profBadge) {
+                    profBadge.textContent = 'ONLINE';
+                    profBadge.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
+                }
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                label.textContent = 'Offline';
+                if (profBadge) {
+                    profBadge.textContent = 'OFFLINE';
+                    profBadge.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400';
+                }
+            }
+        }
+
+        function refreshSyncUIAndHistory() {
+            const queue = getSyncQueue();
+            const history = getHistoryList();
+
+            const badge = document.getElementById('sync-queue-badge');
+            const profPending = document.getElementById('prof-pending-count');
+
+            if (queue.length > 0) {
+                badge.textContent = queue.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (profPending) {
+                profPending.textContent = queue.length;
+            }
+
+            // Tombol Lihat Hasil Terakhir di Intro
+            const lastResBtn = document.getElementById('btn-open-last-result');
+            if (lastResBtn) {
+                lastResBtn.classList.toggle('hidden', history.length === 0);
+            }
+
+            // Render List Riwayat di Halaman Profil
+            const historyContainer = document.getElementById('profile-history-list');
+            if (!historyContainer) return;
+
+            if (history.length === 0) {
+                historyContainer.innerHTML = `
+                    <div class="p-8 rounded-[10px] bg-obsidian border border-obsidian-border text-center space-y-2">
+                        <p class="text-xs text-ink-secondary">Belum ada riwayat hasil tes tersimpan di perangkat ini.</p>
+                        <button type="button" onclick="navigateTo('tes-minat')" class="font-mono text-xs text-pinkAccent hover:underline">Mulai Tes Minat Sekarang →</button>
+                    </div>
+                `;
+                return;
+            }
+
+            historyContainer.innerHTML = history.map((item, idx) => `
+                <div class="p-4 rounded-[10px] bg-obsidian border border-obsidian-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-sm font-bold text-pinkAccent">${item.hollandCode}</span>
+                            <span class="font-bold text-sm text-ink-primary">${item.nama}</span>
+                            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded ${item.synced ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">
+                                ${item.synced ? 'Cloud Synced' : 'Antrean Lokal'}
+                            </span>
+                        </div>
+                        <p class="font-mono text-[11px] text-ink-secondary">${item.sekolah} • ${item.timestamp}</p>
+                    </div>
+                    <button type="button" onclick="openHistoryItem(${idx})" class="btn-secondary px-3.5 py-2 text-xs self-start sm:self-center">
+                        Buka Laporan
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openHistoryItem(idx) {
+            const history = getHistoryList();
+            if (history[idx]) {
+                navigateTo('tes-minat');
+                renderResultCard(history[idx]);
+            }
+        }
+
+        function clearAllHistory() {
+            localStorage.removeItem(STORAGE.HISTORY);
+            localStorage.removeItem(STORAGE.SYNC_QUEUE);
+            currentViewedResult = null;
+            refreshSyncUIAndHistory();
+            showToast('Seluruh riwayat lokal telah dibersihkan.', 'delete');
+        }
+
+        async function testAppsScriptConnection() {
+            const url = getGasEndpoint();
+            if (!url) {
+                showToast('URL Web App Apps Script belum diisi.', 'warning');
+                return;
+            }
+            showToast('Menguji koneksi ke Google Apps Script...', 'sync');
+
+            try {
+                const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+                if (res.ok) {
+                    showToast('Koneksi Google Apps Script aktif & siap menerima data.', 'check_circle');
+                    return;
+                }
+            } catch (err) {
+                // Fallback no-cors jika browser memblokir pembacaan redirect Apps Script
+                try {
+                    await fetch(url, { method: 'GET', mode: 'no-cors' });
+                    showToast('Endpoint Google Apps Script dapat dijangkau (Mode No-CORS).', 'check_circle');
+                    return;
+                } catch (e2) {
+                    showToast('Gagal menjangkau server. Periksa jaringan internet Anda.', 'error');
+                }
+            }
+        }
+
+        async function syncQueueToGoogleSheets(manualTrigger = false) {
+            const queue = getSyncQueue();
+            if (queue.length === 0) {
+                if (manualTrigger) showToast('Semua data sudah tersinkronisasi.', 'check_circle');
+                return;
+            }
+
+            if (!navigator.onLine) {
+                if (manualTrigger) showToast('Perangkat offline. Data akan otomatis disinkronkan saat online.', 'wifi_off');
+                return;
+            }
+
+            const url = getGasEndpoint();
+            if (!url) return;
+
+            try {
+                // Kirim menggunakan text/plain agar terhindar dari preflight OPTIONS CORS Google Apps Script
+                const response = await fetch(url, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(queue)
+                });
+
+                const result = await response.json();
+                if (result && result.status === 'success') {
+                    markQueueAsSynced(queue.map(q => q.id));
+                    showToast(`${queue.length} data hasil tes berhasil disimpan ke Google Sheets.`, 'cloud_done');
+                } else if (manualTrigger) {
+                    showToast('Respons server tidak valid. Pastikan deployment Apps Script diatur ke Anyone.', 'warning');
+                }
+            } catch (err) {
+                // Fallback mode: no-cors untuk environment pratinjau yang memblokir pembacaan response redirect GAS
+                try {
+                    await fetch(url, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify(queue)
+                    });
+                    markQueueAsSynced(queue.map(q => q.id));
+                    showToast('Data terkirim otomatis ke Google Sheets.', 'cloud_done');
+                } catch (fallbackErr) {
+                    if (manualTrigger) {
+                        showToast('Sinkronisasi tertunda. Data tetap aman tersimpan di perangkat.', 'cloud_off');
+                    }
+                }
+            }
+        }
+
+        function markQueueAsSynced(syncedIds) {
+            const idSet = new Set(syncedIds);
+            const remainingQueue = getSyncQueue().filter(item => !idSet.has(item.id));
+            localStorage.setItem(STORAGE.SYNC_QUEUE, JSON.stringify(remainingQueue));
+
+            const updatedHistory = getHistoryList().map(item => {
+                if (idSet.has(item.id)) {
+                    return { ...item, synced: true };
+                }
+                return item;
+            });
+            localStorage.setItem(STORAGE.HISTORY, JSON.stringify(updatedHistory));
+
+            if (currentViewedResult && idSet.has(currentViewedResult.id)) {
+                currentViewedResult.synced = true;
+                const syncTag = document.getElementById('res-sync-tag');
+                if (syncTag) {
+                    syncTag.textContent = 'Tersinkronisasi Cloud';
+                    syncTag.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                }
+            }
+
+            refreshSyncUIAndHistory();
+        }
+
+        // =========================================================
+        // TOAST MESSAGE HELPER
+        // =========================================================
+        function showToast(message, iconName = 'info') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = iconName;
+
+            box.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
